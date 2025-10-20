@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>静静专属生日祝福</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5fafe 0%, #f0f8fb 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* 登录界面样式 */
+        .login-card {
+            background: white;
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            z-index: 3;
+            margin-top: 50px;
+        }
+
+        .login-card h2 {
+            color: #2d3748;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 1em;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #4299e1;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #2c5282;
+        }
+
+        .error {
+            color: #e53e3e;
+            margin-top: 10px;
+            font-size: 0.9em;
+            display: none;
+        }
+
+        /* 主界面样式 */
+        .main-card {
+            background: white;
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: none;
+            z-index: 2;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .birthday-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .birthday-candle {
+            font-size: 3em;
+            color: #ed8936;
+            animation: flicker 0.5s infinite alternate;
+            cursor: pointer;
+        }
+
+        @keyframes flicker {
+            from { transform: rotate(-5deg); }
+            to { transform: rotate(5deg); }
+        }
+
+        .birthday-candle.active {
+            animation: none;
+            color: #fbbf24;
+        }
+
+        .main-card h1 {
+            color: #2d3748;
+            font-size: 2.8em;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #48bb78;
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .message {
+            color: #4a5568;
+            font-size: 1.2em;
+            line-height: 1.9;
+            margin-bottom: 40px;
+            text-align: left;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid #4299e1;
+        }
+
+        .highlight {
+            color: #4299e1;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .birthday-wish {
+            font-size: 1.3em;
+            color: #e53e3e;
+            margin: 25px 0;
+            font-weight: 600;
+        }
+
+        .signature {
+            text-align: right;
+            color: #718096;
+            font-style: italic;
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+
+        /* 视频按钮样式 */
+        .video-btn {
+            background: #e53e3e;
+            margin-top: 30px;
+            padding: 15px;
+            font-size: 1.1em;
+            display: inline-block;
+            width: auto;
+            padding: 12px 30px;
+        }
+
+        .video-btn:hover {
+            background: #c53030;
+        }
+
+        /* 音乐播放器样式 - 新增 */
+        .music-player {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .play-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #4299e1;
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            transition: background 0.3s;
+        }
+
+        .play-btn:hover {
+            background: #2c5282;
+        }
+
+        .music-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .music-title {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 3px;
+        }
+
+        .music-artist {
+            font-size: 0.9em;
+            color: #718096;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #4299e1;
+            border-radius: 3px;
+            width: 0%;
+        }
+
+        /* 蛋糕交互样式 */
+        .cake-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            z-index: 5;
+            transition: transform 0.5s;
+            max-width: 90%;
+        }
+
+        .cake-popup.active {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .cake-img {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 20px;
+        }
+
+        /* 视频弹窗样式 */
+        .video-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            z-index: 7;
+            transition: transform 0.5s;
+            max-width: 95%;
+            width: 900px;
+        }
+
+        .video-popup.active {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .video-container {
+            width: 100%;
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 比例 */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 8;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 4;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* 气球样式 */
+        .balloon {
+            position: absolute;
+            background-color: #9f7aea;
+            border-radius: 50%;
+            opacity: 0.9;
+            transform-origin: center bottom;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 0;
+            cursor: pointer;
+        }
+
+        .balloon:before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 20px;
+            background-color: inherit;
+        }
+
+        .balloon.floating {
+            animation: rise 8s ease-in-out forwards;
+        }
+
+        @keyframes rise {
+            to { 
+                transform: translateY(-100vh) rotate(720deg) scale(0.8); 
+                opacity: 0;
+            }
+        }
+
+        /* 烟花样式 */
+        .firework {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #fbbf24;
+            border-radius: 50%;
+            opacity: 0;
+            animation: firework 2s ease-in-out forwards;
+            z-index: 6;
+        }
+
+        @keyframes firework {
+            0% { transform: scale(0); opacity: 1; }
+            50% { transform: scale(5); opacity: 1; }
+            100% { transform: scale(10); opacity: 0; }
+        }
+
+        /* 麦克风权限提示 */
+        .permission-prompt {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            z-index: 10;
+            display: none;
+            max-width: 80%;
+        }
+
+        .permission-prompt.active {
+            display: block;
+        }
+
+        .permission-prompt h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .permission-prompt p {
+            color: #4a5568;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .permission-prompt .mic-icon {
+            font-size: 4em;
+            color: #4299e1;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .login-card, .main-card {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 2.5em;
+            }
+            .message {
+                padding: 20px;
+                font-size: 1.1em;
+            }
+            .cake-img {
+                width: 150px;
+                height: 150px;
+            }
+            .music-player {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 登录界面 -->
+        <div class="login-card" id="loginCard">
+            <h2>请登录查看祝福</h2>
+            <div class="form-group">
+                <label for="username">登录名</label>
+                <input type="text" id="username" placeholder="请输入登录名">
+            </div>
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" placeholder="请输入密码">
+            </div>
+            <button class="btn" onclick="checkPassword()">查看祝福</button>
+            <div class="error" id="error">登录名或密码错误，请重试</div>
+        </div>
+
+        <!-- 主界面 -->
+        <div class="main-card" id="mainCard">
+            <div class="birthday-header">
+                <div class="birthday-candle" id="birthdayCandle">🎂</div>
+                <h1>祝静静生日快乐！</h1>
+            </div>
+            <div class="subtitle">愿今天的你，被全世界温柔以待</div>
+            
+            <!-- 新增音乐播放器 - 登录后显示 -->
+            <div class="music-player" id="musicPlayer">
+                <button class="play-btn" id="playBtn">▶</button>
+                <div class="music-info">
+                    <div class="music-title">好想你</div>
+                    <div class="music-artist">为静静定制作</div>
+                    <div class="progress-container" id="progressContainer">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="message">
+                亲爱的静静，
+                <br><br>
+                今天是个特别的日子，因为有你，这个世界又多了一份美好。
+                <br><br>
+                认识你这么久，喜欢你的<span class="highlight" onclick="showCake('安静与沉稳')">安静与沉稳</span>，也欣赏你的<span class="highlight" onclick="showCake('善良和努力')">善良和努力</span>。
+                <br>
+                希望新的一岁，所有的美好都如期而至，所有的梦想都<span class="highlight" onclick="showCake('开花结果')">开花结果</span>。
+                <br>
+                愿你被时光<span class="highlight" onclick="showCake('温柔以待')">温柔以待</span>，每天都笑得像今天一样<span class="highlight" onclick="showCake('灿烂')">灿烂</span>。
+                <br><br>
+                想和你一起，把每个平凡的日子都过成诗；想和你一起，看遍世间所有的风景；想和你一起，在岁月的长河里慢慢变老。
+                <br><br>
+                你是我生命里的光，是我平淡生活里的惊喜，是我想要珍惜一生的人。
+            </div>
+            
+            <!-- 视频按钮 -->
+            <button class="btn video-btn" onclick="openVideo()">点击查看专属祝福视频</button>
+            
+            <div class="birthday-wish">生日快乐，我的女孩！🎉</div>
+            
+            <div class="signature">
+                永远爱你的，[航航]
+            </div>
+        </div>
+    </div>
+
+    <!-- 蛋糕弹窗 -->
+    <div class="cake-popup" id="cakePopup">
+        <img src="https://picsum.photos/200/200?random=1" alt="生日蛋糕" class="cake-img">
+        <p>点击任意位置关闭</p>
+    </div>
+    
+    <!-- 视频弹窗 -->
+    <div class="video-popup" id="videoPopup">
+        <button class="close-btn" onclick="closeVideo()">×</button>
+        <div class="video-container">
+            <!-- 替换为你的视频地址 -->
+            <video controls>
+                <source src="your-video.mp4" type="video/mp4">
+                您的浏览器不支持视频播放
+            </audio>
+        </div>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+
+    <!-- 麦克风权限提示 -->
+    <div class="permission-prompt" id="permissionPrompt">
+        <div class="mic-icon">🎤</div>
+        <h3>需要麦克风权限</h3>
+        <p>请允许使用麦克风，这样你就可以通过吹气来熄灭蜡烛，体验更多乐趣。</p>
+        <button class="btn" onclick="requestMicPermission()">允许</button>
+    </div>
+
+    <!-- 音乐音频 - 替换为你的音乐文件 -->
+    <audio id="backgroundMusic" src="静呀.mp3" preload="auto"></audio>
+    <!-- 吹蜡烛音效 -->
+    <audio id="blowSound" src="https://assets.mixkit.co/sfx/preview/mixkit-birthday-crowd-cheer-606.mp3"></audio>
+
+    <script>
+        // 全局音乐变量
+        let isPlaying = false;
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const playBtn = document.getElementById('playBtn');
+        const progressBar = document.getElementById('progressBar');
+        const progressContainer = document.getElementById('progressContainer');
+
+        // 密码验证函数
+        function checkPassword() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const error = document.getElementById('error');
+            
+            // 验证登录名和密码
+            if (username === '可爱的静静' && password === '1116') {
+                document.getElementById('loginCard').style.display = 'none';
+                document.getElementById('mainCard').style.display = 'block';
+                initBalloons();
+                initMusicPlayer(); // 初始化音乐播放器
+                // 显示麦克风权限提示
+                document.getElementById('permissionPrompt').classList.add('active');
+            } else {
+                error.style.display = 'block';
+                setTimeout(() => {
+                    error.style.display = 'none';
+                }, 2000);
+            }
+        }
+
+        // 初始化音乐播放器 - 新增
+        function initMusicPlayer() {
+            // 播放/暂停按钮点击事件
+            playBtn.addEventListener('click', togglePlay);
+            
+            // 音乐进度更新
+            backgroundMusic.addEventListener('timeupdate', updateProgress);
+            
+            // 点击进度条跳转
+            progressContainer.addEventListener('click', setProgress);
+            
+            // 音乐结束后重置
+            backgroundMusic.addEventListener('ended', () => {
+                progressBar.style.width = '0%';
+                playBtn.textContent = '▶';
+                isPlaying = false;
+            });
+        }
+
+        // 播放/暂停切换
+        function togglePlay() {
+            if (isPlaying) {
+                backgroundMusic.pause();
+                playBtn.textContent = '▶';
+            } else {
+                // 处理微信等浏览器自动播放限制
+                backgroundMusic.play().catch(err => {
+                    console.log('需要用户交互后播放:', err);
+                    alert('请点击页面任意位置后再尝试播放音乐');
+                });
+                playBtn.textContent = '⏸';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // 更新进度条
+        function updateProgress() {
+            const duration = backgroundMusic.duration;
+            const currentTime = backgroundMusic.currentTime;
+            const progressPercent = (currentTime / duration) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+        }
+
+        // 设置进度条
+        function setProgress(e) {
+            const width = progressContainer.clientWidth;
+            const clickX = e.offsetX;
+            const progressPercent = (clickX / width) * 100;
+            const duration = backgroundMusic.duration;
+            backgroundMusic.currentTime = (progressPercent / 100) * duration;
+            progressBar.style.width = `${progressPercent}%`;
+        }
+
+        // 请求麦克风权限
+        function requestMicPermission() {
+            document.getElementById('permissionPrompt').classList.remove('active');
+            initBlowCandle();
+        }
+
+        // 显示蛋糕弹窗
+        function showCake(text) {
+            const popup = document.getElementById('cakePopup');
+            const overlay = document.getElementById('overlay');
+            popup.innerHTML = `
+                <img src="https://picsum.photos/200/200?random=${Math.random()}" alt="生日蛋糕" class="cake-img">
+                <p>点击任意位置关闭</p>
+            `;
+            popup.classList.add('active');
+            overlay.classList.add('active');
+        }
+
+        // 打开视频弹窗
+        function openVideo() {
+            const videoPopup = document.getElementById('videoPopup');
+            const overlay = document.getElementById('overlay');
+            videoPopup.classList.add('active');
+            overlay.classList.add('active');
+        }
+
+        // 关闭视频弹窗
+        function closeVideo() {
+            const videoPopup = document.getElementById('videoPopup');
+            const overlay = document.getElementById('overlay');
+            videoPopup.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        // 关闭蛋糕弹窗
+        document.getElementById('overlay').addEventListener('click', function() {
+            document.getElementById('cakePopup').classList.remove('active');
+            document.getElementById('videoPopup').classList.remove('active');
+            this.classList.remove('active');
+        });
+
+        // 气球功能
+        function initBalloons() {
+            const colors = ['#4299e1', '#e53e3e', '#38b2ac', '#9f7aea', '#ed8936', '#48bb78'];
+            let currentSize = 20;
+            let currentBalloon = null;
+
+            document.addEventListener('click', function(e) {
+                if (!currentBalloon) {
+                    currentBalloon = document.createElement('div');
+                    currentBalloon.className = 'balloon';
+                    currentBalloon.style.left = e.clientX + 'px';
+                    currentBalloon.style.top = e.clientY + 'px';
+                    currentBalloon.style.width = currentSize + 'px';
+                    currentBalloon.style.height = currentSize + 'px';
+                    currentBalloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    document.body.appendChild(currentBalloon);
+                } else {
+                    currentSize += 15;
+                    currentBalloon.style.width = currentSize + 'px';
+                    currentBalloon.style.height = currentSize + 'px';
+                    
+                    if (currentSize >= 100) {
+                        currentBalloon.classList.add('floating');
+                        setTimeout(() => {
+                            document.body.removeChild(currentBalloon);
+                        }, 8000);
+                        currentBalloon = null;
+                        currentSize = 20;
+                    }
+                }
+            });
+
+            function createInitialBalloons() {
+                for (let i = 0; i < 5; i++) {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'balloon floating';
+                    balloon.style.left = Math.random() * 100 + 'vw';
+                    balloon.style.top = Math.random() * 100 + 'vh';
+                    balloon.style.width = Math.random() * 40 + 60 + 'px';
+                    balloon.style.height = Math.random() * 50 + 80 + 'px';
+                    balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    balloon.style.animationDuration = Math.random() * 10 + 15 + 's';
+                    document.body.appendChild(balloon);
+                    setTimeout(() => {
+                        document.body.removeChild(balloon);
+                    }, 15000);
+                }
+            }
+
+            createInitialBalloons();
+        }
+
+        // 吹蜡烛交互
+        function initBlowCandle() {
+            const candle = document.getElementById('birthdayCandle');
+            const blowSound = document.getElementById('blowSound');
+            let isBlown = false;
+            let volumeThreshold = 0.3; // 吹气音量阈值，可根据设备调整
+
+            // 监听麦克风音量
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ audio: true })
+                    .then(stream => {
+                        const audioContext = new AudioContext();
+                        const analyser = audioContext.createAnalyser();
+                        const microphone = audioContext.createMediaStreamSource(stream);
+                        const scriptProcessor = audioContext.createScriptProcessor(2048, 1, 1);
+
+                        analyser.smoothingTimeConstant = 0.8;
+                        analyser.fftSize = 1024;
+
+                        microphone.connect(analyser);
+                        analyser.connect(scriptProcessor);
+                        scriptProcessor.connect(audioContext.destination);
+                        scriptProcessor.onaudioprocess = function() {
+                            if (isBlown) return;
+                            const array = new Uint8Array(analyser.frequencyBinCount);
+                            analyser.getByteFrequencyData(array);
+                            const values = Array.from(array).map(x => x / 255);
+                            const volume = Math.max(...values);
+
+                            if (volume > volumeThreshold) {
+                                candle.classList.add('active');
+                                blowSound.play();
+                                isBlown = true;
+                                createFireworks();
+                            }
+                        };
+                    })
+                    .catch(err => {
+                        console.error('无法访问麦克风:', err);
+                        // fallback: 点击蜡烛也能熄灭
+                        candle.addEventListener('click', function() {
+                            if (isBlown) return;
+                            candle.classList.add('active');
+                            blowSound.play();
+                            isBlown = true;
+                            createFireworks();
+                        });
+                    });
+            } else {
+                // 不支持麦克风时，点击蜡烛熄灭
+                candle.addEventListener('click', function() {
+                    if (isBlown) return;
+                    candle.classList.add('active');
+                    blowSound.play();
+                    isBlown = true;
+                    createFireworks();
+                });
+            }
+        }
+
+        // 生成烟花
+        function createFireworks() {
+            const colors = ['#fbbf24', '#e53e3e', '#4299e1', '#38b2ac', '#9f7aea'];
+            for (let i = 0; i < 20; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = Math.random() * 100 + 'vw';
+                firework.style.top = Math.random() * 100 + 'vh';
+                firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.animationDelay = Math.random() * 1 + 's';
+                document.body.appendChild(firework);
+                setTimeout(() => {
+                    document.body.removeChild(firework);
+                }, 2000);
+            }
+        }
+
+        // 处理微信等浏览器的音频自动播放限制
+        document.body.addEventListener('click', function() {
+            if (document.getElementById('mainCard').style.display === 'block' && !isPlaying) {
+                // 触发一次音频加载，为后续播放做准备
+                backgroundMusic.load();
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
